@@ -1,15 +1,5 @@
-import { BenefitsSection } from "./components/home/BenefitSection";
-import { CtaSection } from "./components/home/CTASection";
-import { FeaturesSection } from "./components/home/FeatureSection";
-import { HeroSection } from "./components/home/HeroSection";
+import { Home } from "@/components/home/Home";
 
-export default function Home() {
-  return (
-    <>
-      <HeroSection />
-      <FeaturesSection />
-      <BenefitsSection />
-      <CtaSection />
-    </>
-  );
+export default function HomePage() {
+  return <Home />;
 }

@@ -1,79 +1,56 @@
-import type { Metadata } from "next";
-import Footer from "./components/layout/Footer";
-import Header from "./components/layout/Header";
-import ScrollToTop from "./components/UI/ScrollToTop";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { PreferencesProvider, themeScript } from "@/components/providers/Preferences";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://carstat.net"),
   title: {
-    default: "CarStat.net — Compare Car Specs, Performance & Stats",
-    template: "%s | CarStat.net",
+    default: "CarStat — Compare car specs, performance & running costs",
+    template: "%s | CarStat",
   },
   description:
-    "CarStat.net lets you compare cars by performance, specs, and design. Explore stats from 2000–2025 for the most popular German car brands and models.",
-  keywords: [
-    "CarStat",
-    "car comparison",
-    "car specs",
-    "vehicle stats",
-    "car database",
-    "BMW",
-    "Audi",
-    "Mercedes",
-    "Volkswagen",
-    "Porsche",
-    "car performance comparison",
-  ],
+    "Compare up to four cars side by side. Weighted scores for performance, economy and practicality, a full spec table, and shareable links.",
+  keywords: ["car comparison", "car specs", "compare cars", "horsepower", "0-100", "fuel economy"],
   authors: [{ name: "Nihad Ibrahimli", url: "https://github.com/nihad-az" }],
   openGraph: {
-    title: "CarStat.net — Compare Car Specs, Performance & Stats",
-    description:
-      "Compare detailed car stats, horsepower, torque, acceleration, and more. Discover how your car stacks up against others from 2000–2025.",
-    url: "https://carstat.net",
-    siteName: "CarStat.net",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "CarStat.net - Compare Car Specs, Performance & Stats",
-      },
-    ],
+    title: "CarStat — Compare cars like a pro",
+    description: "Put up to four cars side by side and get a clear, explained verdict.",
+    url: "/",
+    siteName: "CarStat",
     locale: "en_US",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "CarStat.net — Compare Car Specs, Performance & Stats",
-    description:
-      "Easily compare cars, analyze specs, and explore detailed performance stats for top German brands from 2000–2025.",
-    images: ["/og-image.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
-  manifest: "/site.webmanifest",
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f5fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0a10" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className="flex flex-col min-h-screen antialiased bg-[#0a0a0a] text-gray-100">
-        <Header />
-        <main id="main-content" className="flex-grow">
-          {children}
-        </main>
-        <Footer />
-        <ScrollToTop />
+    // The theme script changes the class before hydration.
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-dvh flex-col font-sans antialiased">
+        <PreferencesProvider>
+          <Header />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </PreferencesProvider>
       </body>
     </html>
   );

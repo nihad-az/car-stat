@@ -1,140 +1,115 @@
 @import "tailwindcss";
 
-/* Select Dropdown Styles - Simplified */
-.select-dropdown {
-  max-height: 200px;
-  overflow-y: auto;
-}
+/* Dark mode follows the `.dark` class set on <html> (see Preferences.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
 
-.select-dropdown option {
-  padding: 8px 12px;
-  border-bottom: 1px solid #f3f4f6;
-}
-
-.select-dropdown option:hover {
-  background-color: #f3f4f6;
-}
-
-.select-dropdown option:checked {
-  background-color: #5e45cd;
-  color: white;
-}
-
-/* Mobile optimizations */
-@media (max-width: 768px) {
-  .select-dropdown {
-    max-height: 150px;
-  }
-}
-
-/* Ensure consistent select appearance */
-select {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-}
-
-select::-ms-expand {
-  display: none;
-}
-
+/* Semantic colours. Components use these instead of per-theme classes. */
 :root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 222.2 47.4% 11.2%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;
-  --radius: 0.5rem;
+  --bg: #f6f5fb;
+  --surface: #ffffff;
+  --surface-2: #f0eef8;
+  --line: #e3e0ef;
+  --fg: #17151f;
+  --muted: #6c6882;
+  --accent: #5e45cd;
+  --brand: #5e45cd;
+  --brand-hover: #4b38a8;
+
+  /* One colour per comparison slot. */
+  --car-0: #5e45cd;
+  --car-1: #0d9488;
+  --car-2: #d97706;
+  --car-3: #db2777;
 }
 
 .dark {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222.2 84% 4.9%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 210 40% 98%;
-  --primary-foreground: 222.2 47.4% 11.2%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 212.7 26.8% 83.9%;
+  --bg: #0b0a10;
+  --surface: #14121c;
+  --surface-2: #1d1a29;
+  --line: #2a2639;
+  --fg: #f2f1f7;
+  --muted: #9893ad;
+  --accent: #9d8cff;
+  --brand: #6a50e0;
+  --brand-hover: #7c64f0;
+
+  --car-0: #9d8cff;
+  --car-1: #2dd4bf;
+  --car-2: #fbbf24;
+  --car-3: #f472b6;
 }
 
-* {
-  border-color: hsl(var(--border));
-  transition: background-color 0.5s ease, border-color 0.5s ease,
-    color 0.5s ease;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --animate-fade: fade 0.35s ease-out both;
+  --animate-pop: pop 0.18s ease-out both;
 }
 
-body {
-  background-color: white;
-  color: hsl(var(--foreground));
-  transition: background-color 0.5s ease, color 0.5s ease;
+@keyframes fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
 }
 
-.dark body {
-  background-color: hsl(var(--background));
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.97) translateY(-4px); }
+  to { opacity: 1; transform: none; }
 }
 
-/* Faster transitions for interactive elements */
-button,
-a,
-input,
-select {
-  transition: all 0.2s ease;
-}
-
-/* Theme toggle animation */
-.theme-toggle {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.theme-toggle:hover {
-  transform: scale(1.1);
-}
-
-.theme-toggle:active {
-  transform: scale(0.95);
-}
-
-/* Smooth backdrop transition for header */
-header {
-  transition: background-color 0.5s ease, border-color 0.5s ease;
-}
-
-/* Fade in animation for theme change */
-@keyframes fadeIn {
-  from {
-    opacity: 0.8;
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-tap-highlight-color: transparent;
   }
-  to {
-    opacity: 1;
+  body {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 30%, transparent);
   }
 }
 
-.theme-transition {
-  animation: fadeIn 0.5s ease-in-out;
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-sm;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-medium transition hover:bg-surface-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-surface-2 hover:text-fg;
+  }
+  .best-chip {
+    @apply inline-flex rounded-full bg-emerald-500/15 px-1.5 py-px align-middle text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

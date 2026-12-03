@@ -1,146 +1,55 @@
 # CarStat
 
-A modern, responsive car comparison web application that allows users to compare vehicle specifications, performance metrics, and make informed car-buying decisions.
+Compare two to four cars side by side. Pick a priority (Balanced, Performance, Economy or Practicality) to get a weighted 0–100 score for each car, a radar profile and a full spec table. Every comparison has a shareable URL.
 
----
+Data: 124 brands, 7,207 models, 30,066 engine variants (`public/data`).
 
-## Features
+## Getting started
 
-### Core Functionality
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm test           # logic tests (parsers, scoring, URL encoding)
+npm run typecheck
+```
 
-- **Single Car Comparison:** Compare two vehicles side-by-side with detailed specifications
-- **Advanced Analytics:** Deep dive into performance metrics, fuel efficiency, and technical specifications
-- **Real-time Data:** Instant comparisons with optimized database of thousands of car models
-- **Dark/Light Mode:** Full theme support with smooth transitions
-- **Responsive Design:** Optimized for all devices from 320px mobile screens to desktop
+## How it is organised
 
-### Technical Features
+```
+src/
+  lib/                 pure, framework-free TypeScript (no classes)
+    types.ts           data + domain types
+    parse.ts           raw spec text → typed numbers in one unit, with sanity ranges
+    names.ts           model name / year cleaning
+    units.ts           metric ↔ imperial conversion and formatting
+    metrics.ts         declarative list of scored metrics and spec-table rows
+    presets.ts         priority presets (metric weights)
+    scoring.ts         compareCars(cars, preset) → scores, ranks, leaders
+    share.ts           URL ⇄ comparison state
+    data.ts            cached fetches of /public/data
+  hooks/
+    useAsync.ts        race-safe async loading
+    useCarPicker.ts    brand → model → engine cascade
+    useCompare.ts      comparison state, synced to the URL
+  components/
+    providers/         theme + unit preferences (persisted)
+    ui/                Combobox, Segmented, icons
+    compare/           CompareView, CarSlot, CarPicker, Verdict, RadarChart, SpecTable
+    layout/, home/
+  app/                 Next.js routes: / and /compare
+```
 
-- **Type-Safe Development:** Built with TypeScript for robust code quality
-- **Modern UI/UX:** Clean, intuitive interface with smooth animations
-- **Performance Optimized:** Fast loading and efficient data handling
-- **Accessibility Focused:** WCAG compliant with proper focus management
-- **Progressive Enhancement:** Works seamlessly across all modern browsers
+## Scoring
 
----
+For each metric, the best car gets 100. The others score by how far they fall behind, measured as a ratio, so 300 vs 600 hp costs the same as 100 vs 200 hp. Each metric has a point where the score hits 0. The overall score is the weighted average under the selected preset. A metric counts only when at least two cars have a value for it. A car without data in a counted metric gets a neutral 50, and its card shows a "Limited data" badge.
 
-## Technology Stack
+To add a metric, add an entry to `METRICS` in `src/lib/metrics.ts` and give it a weight in `presets.ts`.
 
-### Frontend
+## URLs
 
-- **Next.js 14** – React framework with App Router
-- **TypeScript** – Type-safe development
-- **Tailwind CSS** – Utility-first styling with custom design system
-- **React Hooks** – Modern state management
-
-### Key Features Implemented
-
-- **Custom Component Library:** Reusable, accessible UI components
-- **Responsive Design:** Mobile-first approach with breakpoint optimization
-- **Theme System:** Dynamic dark/light mode with system preference detection
-- **Smooth Animations:** CSS transitions and transforms for enhanced UX
-- **Client-side Routing:** Seamless navigation with scroll restoration
-
----
-
-## Key Components
-
-### Car Comparison Engine
-
-- **Intelligent Matching:** Advanced algorithm for fair car comparisons
-- **Multiple Metrics:** Power, torque, fuel efficiency, dimensions, and more
-- **Weighted Scoring:** Smart scoring system to determine winners
-- **Detailed Breakdown:** Category-by-category comparison analysis
-
-### User Interface
-
-- **Interactive Selection:** Custom dropdowns with search and keyboard navigation
-- **Real-time Updates:** Instant UI updates during car selection
-- **Smooth Transitions:** CSS-powered animations for all interactions
-- **Accessible Design:** Full keyboard navigation and screen reader support
-
-### Data Management
-
-- **Structured Data:** Organized car specifications in JSON format
-- **Efficient Loading:** Optimized data fetching and caching
-- **Error Handling:** Graceful degradation for missing data
-
----
-
-## Design System
-
-### Color Palette
-
-- **Primary:** `#5e45cd` (Purple)
-- **Dark Mode:** Gray-900 based with purple accents
-- **Light Mode:** White with subtle gradients
-- **Success States:** Green for comparisons
-- **Warning/Error:** Appropriate feedback colors
-
-### Typography
-
-- Clean, readable font stack
-- Responsive text scaling
-- Proper contrast ratios for accessibility
-
-### Interactive Elements
-
-- Consistent hover states
-- Smooth focus management
-- Touch-friendly targets for mobile
-
----
-
-## Performance Highlights
-
-- **Optimized Bundles:** Efficient code splitting and lazy loading
-- **Fast Interactions:** 60fps animations and transitions
-- **Mobile-First:** Responsive design that works flawlessly on all devices
-- **SEO Ready:** Proper meta tags and semantic HTML structure
-
----
-
-## Responsive Design
-
-- **320px+ Support:** Fully functional on smallest mobile devices
-- **Touch Optimized:** Large touch targets and swipe-friendly interfaces
-- **Adaptive Layouts:** Flexible grids that work across all screen sizes
-- **Performance Conscious:** Optimized images and efficient rendering
-
----
-
-## Technical Implementation
-
-### State Management
-
-- React hooks for local state management
-- Efficient prop drilling patterns
-- Optimized re-renders with proper dependency arrays
-
-### Type Safety
-
-- Comprehensive TypeScript interfaces
-- Strict null checking and type validation
-- Auto-completion and IntelliSense support
-
-### Accessibility
-
-- WCAG 2.1 AA compliance
-- Keyboard navigation support
-- Screen reader friendly
-- Focus management and ARIA labels
-
----
+`/compare?cars=12.709.2974,114.6432.26079&p=performance`
+Each car is `brandId.automobileId.engineId`. The old `/single-comparison` and `/bulk-comparison` routes redirect to `/compare`.
 
 ## Contact
 
-**Nihad Ibrahimli**
-
-- Email: [hello@nihad.az](mailto:hello@nihad.az)
-- LinkedIn: [nihad-ibrahimli](https://linkedin.com/in/nihad-ibrahimli)
-- GitHub: [nihad-az](https://github.com/nihad-az)
-- Portfolio: [nihad.az](https://nihad.az)
-
----
-
-Built with modern web technologies and best practices for performance, accessibility, and user experience.
+Nihad Ibrahimli · [hello@nihad.az](mailto:hello@nihad.az) · [GitHub](https://github.com/nihad-az) · [nihad.az](https://nihad.az)
